@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>light.path.way — AI Tarot Oracle</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a class="nav-logo" href="#">light · path · way</a>
+    <div class="nav-badge">AI Tarot Oracle — Demo</div>
+  </nav>
+
+  <!-- AI Engine Selector -->
+  <div class="engine-section">
+    <div class="engine-bar">
+      <button class="engine-btn active" id="btn-groq" onclick="setEngine('groq')">
+        <span class="engine-dot"></span> Groq (Llama 3)
+      </button>
+      <button class="engine-btn" id="btn-hf" onclick="setEngine('hf')">
+        <span class="engine-dot"></span> Hugging Face
+      </button>
+    </div>
+
+    <!-- Groq API Key input -->
+    <div class="key-area" id="groq-key-area">
+      <span class="key-icon">🔑</span>
+      <input
+        class="key-input"
+        id="groq-key"
+        type="password"
+        placeholder="Paste your free Groq API key here…"
+        autocomplete="off"
+      />
+      <a class="key-hint" href="https://console.groq.com/keys" target="_blank">
+        Get free key →
+      </a>
+    </div>
+
+    <!-- HuggingFace notice -->
+    <div class="hf-notice hidden" id="hf-notice">
+      ✦ &nbsp; Hugging Face Inference API — no key required for demo &nbsp; ✦
+    </div>
+  </div>
+
+  <!-- Main App Wrapper -->
+  <main class="wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <p class="site-name">light · path · way</p>
+      <div class="orn">
+        <div class="orn-line"></div>
+        <span class="orn-glyph">✦</span>
+        <div class="orn-line orn-line--right"></div>
+      </div>
+      <h1>Tarot Oracle</h1>
+      <p class="subtitle">Draw your cards. Speak your question. Receive what arises.</p>
+    </header>
+
+    <!-- Reading Form -->
+    <section id="form-section">
+
+      <p class="section-label">Choose your spread</p>
+      <div class="spread-selector">
+        <button class="spread-btn active" data-spread="single">Single Card</button>
+        <button class="spread-btn" data-spread="three">Past · Present · Future</button>
+        <button class="spread-btn" data-spread="celtic">Celtic Cross</button>
+        <button class="spread-btn" data-spread="custom">Custom</button>
+      </div>
+
+      <p class="section-label">Your cards</p>
+      <div class="cards-area" id="cards-area"></div>
+
+      <div class="context-wrap">
+        <p class="section-label">
+          Your question
+          <span class="section-label--optional">(optional)</span>
+        </p>
+        <textarea
+          class="ctx-input"
+          id="ctx-input"
+          placeholder="What does this spread speak to? Share as much or as little as you wish…"
+        ></textarea>
+      </div>
+
+      <div class="err-msg" id="err-msg"></div>
+
+      <button class="read-btn" id="read-btn">
+        <span class="btn-icon">✦</span>
+        Reveal the Reading
+      </button>
+
+      <!-- Loading spinner -->
+      <div class="loading-wrap" id="loading-wrap">
+        <span class="loading-sigil">⊕</span>
+        <p class="loading-text">The cards are speaking…</p>
+        <p class="loading-model" id="loading-model"></p>
+      </div>
+
+    </section>
+
+    <!-- Reading Output -->
+    <section class="reading-output" id="reading-output">
+      <p class="reading-title">✦ &nbsp; Your Reading &nbsp; ✦</p>
+      <p class="model-credit" id="model-credit"></p>
+      <div id="reading-body"></div>
+      <p class="closing">Trust what rises. Return whenever you need guidance.</p>
+      <button class="new-btn" id="new-btn">Begin a new reading</button>
+    </section>
+
+    <!-- Tech panel (for client presentations) -->
+    <aside class="tech-panel">
+      <p class="tech-panel-title">Technical Architecture</p>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <p class="tech-card-label">Frontend</p>
+          <p class="tech-card-value">Vanilla HTML / CSS / JS — zero dependencies</p>
+        </div>
+        <div class="tech-card">
+          <p class="tech-card-label">AI Engine</p>
+          <p class="tech-card-value" id="tech-engine">Groq · Llama 3 70B (free tier)</p>
+        </div>
+        <div class="tech-card">
+          <p class="tech-card-label">API Cost</p>
+          <p class="tech-card-value">Free tier — $0</p>
+        </div>
+        <div class="tech-card">
+          <p class="tech-card-label">Swappable to</p>
+          <p class="tech-card-value">Claude, GPT-4, Gemini, Mistral</p>
+        </div>
+        <div class="tech-card">
+          <p class="tech-card-label">Prompt Design</p>
+          <p class="tech-card-value">Structured JSON output · Role-based system prompt</p>
+        </div>
+        <div class="tech-card">
+          <p class="tech-card-label">Deployment</p>
+          <p class="tech-card-value">Netlify / Vercel / GitHub Pages — static host</p>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/spreads.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
